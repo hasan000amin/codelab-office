@@ -2,11 +2,11 @@
  "agents": [
   {
    "id": "nina",
-   "note": "Duduk di sofa lounge sesuai perintah",
+   "note": "Ngobrol dengan Raka di sofa lounge",
    "project": "Codelab Office",
    "status": "idle",
-   "task": "Sudah pindah ke sofa, refresh ya",
-   "updated": "12 Des 00:17 WIB",
+   "task": "Hai Raka, sini duduk, ngobrol dulu",
+   "updated": "12 Des 00:21 WIB",
    "place": "sofa"
   },
   {
@@ -27,11 +27,12 @@
   },
   {
    "id": "raka",
-   "note": "",
+   "note": "Diajak Nina ngobrol di sofa lounge",
    "project": "QA",
    "status": "idle",
-   "task": "Menunggu build berikutnya",
-   "updated": "11 Des 20:52 WIB"
+   "task": "Halo Nina! Lagi santai ya?",
+   "updated": "12 Des 00:21 WIB",
+   "place": "sofa"
   },
   {
    "id": "sinta",
@@ -42,5 +43,5 @@
    "updated": "11 Des 20:52 WIB"
   }
  ],
- "updated": "2026-12-12 00:17 WIB"
+ "updated": "2026-12-12 00:21 WIB"
 }
