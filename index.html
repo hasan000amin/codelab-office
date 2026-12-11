@@ -230,7 +230,12 @@ function makeAvatar(cfg){
   head.position.y=1.98; head.castShadow=true; g.add(head);
   const hairCap=new THREE.Mesh(new THREE.SphereGeometry(.485,28,22,0,Math.PI*2,0,Math.PI*.55), hair);
   hairCap.position.y=2.04; hairCap.rotation.x=-.25; g.add(hairCap);
-  if(cfg.longHair){ const back=box(.72,1.0,.22,cfg.hair,0,1.62,-.34); g.add(back); }
+  if(cfg.longHair){
+    // rambut lurus sebahu: panel belakang + dua panel samping membingkai wajah
+    const back=box(.78,1.15,.24,cfg.hair,0,1.58,-.33); g.add(back);
+    [-.44,.44].forEach(x=>{ const side=box(.2,1.05,.5,cfg.hair,x,1.62,-.02); g.add(side); });
+  }
+  if(cfg.belt){ const belt=cyl(.445,.445,.13,cfg.belt,0,.78,0,24); g.add(belt); }
   if(cfg.hat){ const h=cyl(.5,.54,.34,cfg.hat,0,2.38,0); g.add(h); g.add(sph(.16,0xffffff,0,2.62,0)); }
   // mata + senyum
   [-.16,.16].forEach(x=>{ const e=sph(.055,0x1f2937,x,2.0,.43); e.castShadow=false; g.add(e); });
@@ -245,7 +250,7 @@ function makeAvatar(cfg){
     const hip=new THREE.Group(); hip.position.set(i? .2:-.2,.62,0);
     const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.15,.4,4,10), M(cfg.pants,.85));
     leg.position.y=-.3; leg.castShadow=true; hip.add(leg);
-    const shoe=box(.26,.13,.42,0xffffff,0,-.6,.07); hip.add(shoe);
+    const shoe=box(.26,cfg.flats?.08:.13,.42,cfg.shoes||0xffffff,0,-.6,.07); hip.add(shoe);
     g.add(hip); legs[s]=hip;
   });
   const label=textSprite((c,w,h,name,status)=>{
@@ -278,7 +283,7 @@ function makeAvatar(cfg){
 }
 
 const AGENTS=[
- {id:'nina', name:'Nina', role:'Lead, Sketch Dev Studio', color:0xf5f0e6, pants:0x8a5a3b, skin:0xf2c9a4, hair:0x1f2937, longHair:true, desk:0, x:-8.6, z:-5.85},
+ {id:'nina', name:'Nina', role:'Lead, Sketch Dev Studio', color:0xfaf7f0, pants:0x7a4a2b, skin:0xf2c9a4, hair:0x14100e, longHair:true, belt:0x5b3a22, shoes:0x6b4226, flats:true, desk:0, x:-8.6, z:-5.85},
  {id:'codi', name:'Codi', role:'Codelab Game Studio', color:0x2563eb, pants:0x1e293b, skin:0xe8b58c, hair:0x111827, hat:0x1e3a8a, desk:1, x:-4.4, z:-5.85},
  {id:'mila', name:'Mila', role:'Marketing & Promo', color:0xec4899, pants:0x334155, skin:0xf6d2b3, hair:0x0f766e, hat:0xf9a8d4, desk:3, x:-8.6, z:-1.45},
  {id:'raka', name:'Raka', role:'QA & Tester', color:0x16a34a, pants:0x374151, skin:0xd99e6a, hair:0x000000, desk:4, x:-4.4, z:-1.45},
