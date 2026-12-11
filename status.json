@@ -2,11 +2,11 @@
  "agents": [
   {
    "id": "nina",
-   "note": "Plastic Platoon dan Hidden Whiskers paling baru",
+   "note": "Repo privat codelab-office-app",
    "project": "Codelab Office",
-   "status": "done",
-   "task": "Daftar project dan statusnya sudah kubalas di chat office",
-   "updated": "11 Des 22:40 WIB"
+   "status": "working",
+   "task": "Office versi Nuxt + auth siap, menunggu deploy Cloudflare kamu",
+   "updated": "11 Des 22:55 WIB"
   },
   {
    "id": "codi",
@@ -41,5 +41,5 @@
    "updated": "11 Des 20:52 WIB"
   }
  ],
- "updated": "2026-12-11 22:40 WIB"
+ "updated": "2026-12-11 22:55 WIB"
 }
