@@ -2,11 +2,11 @@
  "agents": [
   {
    "id": "nina",
-   "note": "Kotak perintah office aktif",
+   "note": "Drawer transparan di kanan, bisa show/hide",
    "project": "Codelab Office",
    "status": "working",
-   "task": "Heii juga, perintahmu sudah kubalas di panel",
-   "updated": "11 Des 22:24 WIB"
+   "task": "Chat samping gaya WA sudah jadi, klik tombol Chat",
+   "updated": "11 Des 22:35 WIB"
   },
   {
    "id": "codi",
@@ -41,5 +41,5 @@
    "updated": "11 Des 20:52 WIB"
   }
  ],
- "updated": "2026-12-11 22:24 WIB"
+ "updated": "2026-12-11 22:35 WIB"
 }

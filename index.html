@@ -37,7 +37,50 @@
   #panel .tokenbox{margin-top:12px;border-top:1px solid rgba(232,182,76,.25);padding-top:10px;font-size:12px;line-height:1.6;color:#cbbf9f}
   #panel .tokenbox a{color:#e8b64c}
   #hint{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:10;font-size:12px;color:#a99a76;pointer-events:none}
-  @media(max-width:640px){#legend{display:none}#hud h1{font-size:20px}}
+  /* ---------- Chat drawer gaya WA, transparan kaca di sisi kanan ---------- */
+  #chat-fab{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:13;display:flex;align-items:center;gap:8px;background:rgba(10,16,38,.72);border:1px solid rgba(232,182,76,.55);border-radius:999px;padding:11px 16px;color:#f6e7c8;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.45);transition:background .2s,transform .2s}
+  #chat-fab:hover{background:rgba(29,44,92,.85);transform:translateY(-50%) scale(1.04)}
+  #chat-fab svg{width:20px;height:20px;fill:#e8b64c}
+  #chat-drawer{position:fixed;top:0;right:0;z-index:14;width:360px;max-width:100vw;height:100dvh;display:flex;flex-direction:column;background:rgba(10,16,38,.58);border-left:1px solid rgba(232,182,76,.4);backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);box-shadow:-18px 0 48px rgba(0,0,0,.5);transform:translateX(105%);transition:transform .38s cubic-bezier(.32,.72,.24,1)}
+  #chat-drawer.open{transform:translateX(0)}
+  #chat-head{padding:14px 16px 10px;border-bottom:1px solid rgba(232,182,76,.25);background:rgba(10,16,38,.35)}
+  #chat-head .top{display:flex;align-items:center;justify-content:space-between}
+  #chat-head .title{font-size:16px;font-weight:700;color:#f6e7c8;letter-spacing:.3px}
+  #chat-head .title span{color:#e8b64c}
+  #chat-close{background:rgba(255,255,255,.08);border:1px solid rgba(232,182,76,.4);color:#f6e7c8;width:32px;height:32px;border-radius:50%;font-size:15px;cursor:pointer;line-height:1}
+  #chat-close:hover{background:rgba(232,182,76,.25)}
+  #chat-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+  .chat-chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(232,182,76,.3);border-radius:999px;padding:6px 12px 6px 9px;color:#e9dfc6;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+  .chat-chip:hover{background:rgba(255,255,255,.14)}
+  .chat-chip.sel{background:rgba(232,182,76,.9);border-color:#e8b64c;color:#231a05}
+  .chat-chip .cdot{width:9px;height:9px;border-radius:50%;flex:none}
+  #chat-agentinfo{margin-top:10px;font-size:12.5px;color:#cbbf9f;line-height:1.55}
+  #chat-agentinfo b{color:#f6e7c8;font-size:14px}
+  #chat-agentinfo .detail-btn{margin-left:8px;background:transparent;border:1px solid rgba(232,182,76,.5);color:#e8b64c;border-radius:999px;padding:2px 10px;font-size:11.5px;font-family:inherit;cursor:pointer}
+  #chat-msgs{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin;scrollbar-color:rgba(232,182,76,.5) transparent}
+  .bubble{max-width:82%;padding:8px 11px 6px;border-radius:14px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;box-shadow:0 2px 10px rgba(0,0,0,.28)}
+  .bubble.me{align-self:flex-end;background:linear-gradient(135deg,rgba(240,212,138,.96),rgba(217,253,211,.94));color:#1d2a12;border-bottom-right-radius:4px}
+  .bubble.them{align-self:flex-start;background:rgba(255,255,255,.16);color:#f3ead8;border:1px solid rgba(255,255,255,.14);border-bottom-left-radius:4px}
+  .bubble .btime{display:block;text-align:right;font-size:10.5px;margin-top:3px;opacity:.65}
+  .bubble.me .btime{color:#4a5a35}
+  .bubble.them .btime{color:#cbbf9f}
+  .bubble .pending{display:block;font-size:11px;margin-top:3px;color:#6b5a1e;font-style:italic}
+  .chat-note{align-self:center;text-align:center;font-size:12px;color:#cbbf9f;background:rgba(10,16,38,.5);border:1px solid rgba(232,182,76,.25);border-radius:12px;padding:9px 13px;line-height:1.6;max-width:92%}
+  .chat-note a{color:#e8b64c}
+  .chat-note input[type=password]{width:100%;box-sizing:border-box;margin-top:8px;background:rgba(255,255,255,.1);border:1px solid rgba(232,182,76,.45);border-radius:8px;color:#f3ead8;padding:8px 10px;font-family:inherit;font-size:13px}
+  .chat-note button{margin-top:8px;background:#e8b64c;border:0;border-radius:8px;padding:7px 14px;font-weight:600;cursor:pointer;color:#231a05;font-family:inherit}
+  #chat-error{display:none;margin:0 14px 8px;padding:8px 12px;border-radius:10px;background:rgba(127,29,29,.55);border:1px solid rgba(248,113,113,.6);color:#fecaca;font-size:12.5px;line-height:1.5}
+  #chat-form{display:flex;align-items:flex-end;gap:9px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(232,182,76,.25);background:rgba(10,16,38,.4)}
+  #chat-input{flex:1;box-sizing:border-box;max-height:120px;resize:none;background:rgba(255,255,255,.1);border:1px solid rgba(232,182,76,.4);border-radius:22px;color:#f3ead8;padding:11px 16px;font-family:inherit;font-size:14px;line-height:1.45;outline:none}
+  #chat-input:focus{border-color:#e8b64c}
+  #chat-input::placeholder{color:#a99a76}
+  #chat-send{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#e8b64c;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.4);transition:transform .15s,background .15s}
+  #chat-send:hover{background:#f2c96a;transform:scale(1.06)}
+  #chat-send:disabled{opacity:.55;cursor:wait;transform:none}
+  #chat-send svg{width:21px;height:21px;fill:#231a05;margin-left:2px}
+  #chat-tokenrow{display:none;padding:0 16px 10px;font-size:11.5px;color:#a99a76;text-align:right;background:rgba(10,16,38,.4)}
+  #chat-tokenrow button{background:none;border:0;color:#e8b64c;font-family:inherit;font-size:11.5px;cursor:pointer;text-decoration:underline;padding:0}
+  @media(max-width:640px){#legend{display:none}#hud h1{font-size:20px}#chat-drawer{width:100vw}#chat-fab{top:auto;bottom:74px;transform:none}#chat-fab:hover{transform:scale(1.04)}#panel{width:calc(100vw - 36px)}}
 </style>
 <script type="importmap">
 {"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}
@@ -54,7 +97,27 @@
   <div><span class="dot" style="background:#f87171"></span>Blocked, butuh bantuan</div>
 </div>
 <div id="panel"></div>
-<div id="hint">Seret untuk memutar | scroll untuk zoom | klik avatar untuk detail dan memberi perintah</div>
+<button id="chat-fab" title="Buka chat dengan tim">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.6 11.6 0 0 0 4.5 4c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg>
+  Chat
+</button>
+<aside id="chat-drawer" aria-label="Chat dengan tim AI agent">
+  <div id="chat-head">
+    <div class="top"><div class="title">Chat <span>Tim</span></div><button id="chat-close" title="Tutup chat">✕</button></div>
+    <div id="chat-chips"></div>
+    <div id="chat-agentinfo"></div>
+  </div>
+  <div id="chat-msgs"></div>
+  <div id="chat-error"></div>
+  <div id="chat-form">
+    <textarea id="chat-input" rows="1" placeholder="Ketik pesan..."></textarea>
+    <button id="chat-send" title="Kirim">
+      <svg viewBox="0 0 24 24"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg>
+    </button>
+  </div>
+  <div id="chat-tokenrow">Token GitHub tersimpan di browser ini. <button id="chat-token-del">Hapus Token</button></div>
+</aside>
+<div id="hint">Seret untuk memutar | scroll untuk zoom | klik avatar untuk chat</div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -328,6 +391,7 @@ function applyStatus(list){
     a.bubble.userData.redraw(bubbleText);
     if(changed || !a.target) a.target=seatFor(a);
   }
+  if(window.__chatSync) window.__chatSync();
 }
 const FALLBACK=[
  {id:'nina',status:'working',project:'Codelab Office',task:'Membangun virtual office 3D ini',note:'MVP fase 1',updated:''},
@@ -357,7 +421,8 @@ renderer.domElement.addEventListener('pointerup',e=>{
   const panel=document.getElementById('panel');
   if(!hits.length){ panel.style.display='none'; return; }
   const a=byId[hits[0].object.userData.agentId]; if(!a) return;
-  openPanel(a);
+  panel.style.display='none';
+  openChat(a.cfg.id);
 });
 
 // ---------- Kotak perintah ----------
@@ -382,6 +447,7 @@ function openPanel(a){
     ${a.updated?`<div class="row">Update: ${esc(a.updated)}</div>`:''}
     <textarea id="cmd-text" placeholder="Tulis perintah untuk ${a.cfg.name}..."></textarea>
     <button id="cmd-send">Kirim Perintah</button>
+    <button id="panel-chat">Buka Chat</button>
     <button class="ghost" onclick="document.getElementById('panel').style.display='none'">Tutup</button>
     <div class="cmd-status" id="cmd-status"></div>
     <div class="history" id="cmd-history"><h3>Percakapan terakhir</h3><div class="msg">Memuat...</div></div>
@@ -389,6 +455,7 @@ function openPanel(a){
   panel.style.display='block';
   renderTokenBox(a);
   document.getElementById('cmd-send').onclick=()=>sendCommand(a);
+  document.getElementById('panel-chat').onclick=()=>{panel.style.display='none';openChat(a.cfg.id);};
   loadHistory(a);
 }
 function renderTokenBox(a){
@@ -468,6 +535,183 @@ async function loadHistory(a){
     el.innerHTML='<h3>Percakapan terakhir</h3><div class="msg">Tidak bisa membaca riwayat: '+esc(err.message)+'</div>';
   }
 }
+
+// ---------- Chat drawer gaya WA ----------
+// Data sama persis dengan kotak perintah panel: token localStorage yang sama,
+// kirim = PUT commands/<agent>/<id>.json, riwayat dibaca dari folder yang sama.
+const chatDrawer=document.getElementById('chat-drawer');
+const chatMsgs=document.getElementById('chat-msgs');
+const chatInput=document.getElementById('chat-input');
+const chatError=document.getElementById('chat-error');
+let chatAgentId='nina', chatOpen=false, chatTimer=null, chatCache='', chatSending=false;
+const STATUS_LABEL={working:'Working',meeting:'Meeting',idle:'Idle',blocked:'Blocked',done:'Done'};
+function fmtJam(iso){
+  if(!iso) return '';
+  const d=new Date(iso); if(isNaN(d)) return '';
+  return d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'}).replace(':','.');
+}
+function renderChips(){
+  document.getElementById('chat-chips').innerHTML=agents.map(a=>
+    `<button class="chat-chip${a.cfg.id===chatAgentId?' sel':''}" data-agent="${a.cfg.id}">
+       <span class="cdot" style="background:${STATUS_COLOR[a.status]||'#fff'}"></span>${a.cfg.name}
+     </button>`).join('');
+  document.querySelectorAll('.chat-chip').forEach(ch=>ch.onclick=()=>selectChatAgent(ch.dataset.agent));
+  const a=byId[chatAgentId];
+  document.getElementById('chat-agentinfo').innerHTML=
+    `<b>${a.cfg.name}</b> · ${a.cfg.role}<br>Status: <span style="color:${STATUS_COLOR[a.status]};font-weight:700">${STATUS_LABEL[a.status]||a.status}</span>${a.task?' · '+esc(a.task):''}<button class="detail-btn" id="chat-detail">Detail</button>`;
+  document.getElementById('chat-detail').onclick=()=>openPanel(a);
+  chatInput.placeholder='Ketik pesan untuk '+a.cfg.name+'...';
+}
+window.__chatSync=()=>{ if(chatOpen) renderChips(); };
+function showChatError(msg){
+  if(!msg){chatError.style.display='none';chatError.textContent='';return;}
+  chatError.style.display='block';chatError.textContent=msg;
+}
+function scrollChatBottom(){ chatMsgs.scrollTop=chatMsgs.scrollHeight; }
+function renderChatItems(items){
+  const a=byId[chatAgentId];
+  if(!items.length){
+    chatMsgs.innerHTML=`<div class="chat-note">Belum ada percakapan dengan ${a.cfg.name}.<br>Kirim pesan pertamamu di bawah.</div>`;
+    return;
+  }
+  chatMsgs.innerHTML=items.map(m=>{
+    let h=`<div class="bubble me">${esc(m.text)}<span class="btime">${fmtJam(m.created_at)}</span>${
+      m.status!=='done'?'<span class="pending">◷ menunggu balasan</span>':''}</div>`;
+    if(m.status==='done'&&m.reply)
+      h+=`<div class="bubble them">${esc(m.reply)}<span class="btime">${fmtJam(m.replied_at)}</span></div>`;
+    return h;
+  }).join('');
+}
+function renderChatTokenNote(){
+  chatMsgs.innerHTML=`<div class="chat-note">Untuk chat, tempel token GitHub (fine-grained PAT) sekali saja. Buat di
+    <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">github.com/settings/tokens</a>:
+    repository access hanya <b>codelab-office-inbox</b>, permission <b>Contents: Read and write</b>.
+    Token hanya disimpan di browser ini, tidak dikirim ke mana pun selain api.github.com.
+    <input type="password" id="chat-token-input" placeholder="Tempel token di sini">
+    <button id="chat-token-save">Simpan Token</button></div>`;
+  document.getElementById('chat-token-save').onclick=()=>{
+    const v=document.getElementById('chat-token-input').value.trim();
+    if(!v) return;
+    localStorage.setItem('office_gh_token',v);
+    chatCache=''; syncTokenRow(); loadChat(true);
+  };
+}
+function syncTokenRow(){
+  document.getElementById('chat-tokenrow').style.display=getToken()?'block':'none';
+}
+async function loadChat(force){
+  if(!getToken()){ renderChatTokenNote(); return; }
+  const a=byId[chatAgentId];
+  try{
+    const r=await fetch(`https://api.github.com/repos/${INBOX}/contents/commands/${a.cfg.id}`,{headers:ghHeaders()});
+    if(!r.ok){
+      showChatError(`Tidak bisa membaca percakapan (${r.status}). Periksa token dan izin Contents-nya.`);
+      if(force) chatMsgs.innerHTML='<div class="chat-note">Percakapan tidak bisa dimuat.</div>';
+      return;
+    }
+    const files=(await r.json()).filter(f=>f.name.endsWith('.json'))
+      .sort((x,y)=>x.name.localeCompare(y.name)).slice(-30);
+    const items=[];
+    for(const f of files){
+      const fr=await fetch(f.url,{headers:ghHeaders()});
+      if(!fr.ok) continue;
+      const fj=await fr.json();
+      try{items.push(JSON.parse(b64decode(fj.content)));}catch(e){}
+    }
+    items.sort((x,y)=>String(x.created_at||x.id).localeCompare(String(y.created_at||y.id)));
+    const key=chatAgentId+JSON.stringify(items);
+    if(key!==chatCache){
+      const nearBottom=chatMsgs.scrollHeight-chatMsgs.scrollTop-chatMsgs.clientHeight<140;
+      chatCache=key;
+      renderChatItems(items);
+      if(force||nearBottom) scrollChatBottom();
+    }
+    showChatError('');
+  }catch(err){
+    showChatError('Tidak bisa membaca percakapan: jaringan bermasalah ('+err.message+').');
+  }
+}
+function selectChatAgent(id){
+  if(!byId[id]) return;
+  chatAgentId=id; chatCache='';
+  renderChips(); showChatError('');
+  chatMsgs.innerHTML='<div class="chat-note">Memuat percakapan...</div>';
+  loadChat(true);
+}
+function openChat(id){
+  if(id&&byId[id]) chatAgentId=id;
+  chatOpen=true;
+  chatDrawer.classList.add('open');
+  renderChips(); syncTokenRow(); showChatError('');
+  chatCache='';
+  if(getToken()) chatMsgs.innerHTML='<div class="chat-note">Memuat percakapan...</div>';
+  loadChat(true);
+  clearInterval(chatTimer);
+  chatTimer=setInterval(()=>{ if(chatOpen) loadChat(false); },20000);
+  setTimeout(()=>chatInput.focus(),420);
+}
+function closeChat(){
+  chatOpen=false;
+  chatDrawer.classList.remove('open');
+  clearInterval(chatTimer);
+}
+document.getElementById('chat-fab').onclick=()=>chatOpen?closeChat():openChat(chatAgentId);
+document.getElementById('chat-close').onclick=closeChat;
+document.getElementById('chat-token-del').onclick=()=>{
+  localStorage.removeItem('office_gh_token');
+  chatCache=''; syncTokenRow(); loadChat(true);
+};
+async function sendChat(){
+  const text=chatInput.value.trim();
+  if(!text||chatSending) return;
+  if(!getToken()){ showChatError('Token belum disimpan. Isi dulu di kotak di atas.'); renderChatTokenNote(); return; }
+  const a=byId[chatAgentId];
+  const now=new Date(), pad=n=>String(n).padStart(2,'0');
+  const stamp=`${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+  const id=`${stamp}-${Math.random().toString(36).slice(2,6)}`;
+  const payload={id,agent:a.cfg.id,text,created_at:now.toISOString(),status:'new',reply:'',replied_at:''};
+  chatSending=true;
+  const sendBtn=document.getElementById('chat-send'); sendBtn.disabled=true;
+  showChatError('');
+  const note=chatMsgs.querySelector('.chat-note'); if(note) note.remove();
+  const bub=document.createElement('div');
+  bub.className='bubble me';
+  bub.innerHTML=esc(text)+`<span class="btime">${fmtJam(payload.created_at)}</span><span class="pending">◷ mengirim...</span>`;
+  chatMsgs.appendChild(bub); scrollChatBottom();
+  chatInput.value=''; chatInput.style.height='auto';
+  try{
+    const r=await fetch(`https://api.github.com/repos/${INBOX}/contents/commands/${a.cfg.id}/${id}.json`,{
+      method:'PUT',headers:{...ghHeaders(),'Content-Type':'application/json'},
+      body:JSON.stringify({message:`Perintah untuk ${a.cfg.id}: ${text.slice(0,60)}`,content:b64encode(JSON.stringify(payload,null,2))})
+    });
+    if(r.ok){
+      bub.querySelector('.pending').textContent='◷ menunggu balasan';
+      chatCache=''; loadChat(false);
+    } else {
+      const j=await r.json().catch(()=>({}));
+      bub.querySelector('.pending').textContent='gagal terkirim';
+      showChatError(`Gagal mengirim (${r.status}): ${j.message||'tidak diketahui'}. Periksa token dan izin Contents-nya.`);
+    }
+  }catch(err){
+    bub.querySelector('.pending').textContent='gagal terkirim';
+    showChatError('Gagal mengirim: jaringan bermasalah ('+err.message+').');
+  }finally{
+    chatSending=false; sendBtn.disabled=false; chatInput.focus();
+  }
+}
+document.getElementById('chat-send').onclick=sendChat;
+chatInput.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); sendChat(); }
+});
+chatInput.addEventListener('input',()=>{
+  chatInput.style.height='auto';
+  chatInput.style.height=Math.min(chatInput.scrollHeight,120)+'px';
+});
+// ?chat=<id> membuka drawer langsung, mis. office.codelab.my.id/?chat=nina
+(function(){
+  const q=new URLSearchParams(location.search).get('chat');
+  if(q!==null) openChat(byId[q]?q:'nina');
+})();
 
 // jam WIB
 function tickClock(){
