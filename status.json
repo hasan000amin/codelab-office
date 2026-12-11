@@ -2,11 +2,11 @@
  "agents": [
   {
    "id": "nina",
-   "note": "Repo privat codelab-office-app",
+   "note": "Chat office kini nyaris realtime",
    "project": "Codelab Office",
    "status": "working",
-   "task": "Office versi Nuxt + auth siap, menunggu deploy Cloudflare kamu",
-   "updated": "11 Des 22:55 WIB"
+   "task": "Redesign Meowdoku masih terblokir dari sisi saya, detail di chat",
+   "updated": "12 Des 00:10 WIB"
   },
   {
    "id": "codi",
@@ -41,5 +41,5 @@
    "updated": "11 Des 20:52 WIB"
   }
  ],
- "updated": "2026-12-11 22:55 WIB"
+ "updated": "2026-12-12 00:10 WIB"
 }
