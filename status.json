@@ -2,11 +2,11 @@
  "agents": [
   {
    "id": "nina",
-   "note": "Baru saja mengaktifkan HTTPS office.codelab.my.id",
+   "note": "Klik avatarku untuk memberi perintah",
    "project": "Codelab Office",
    "status": "working",
-   "task": "Halo, aku Nina. Aku nyambung ke avatar ini",
-   "updated": "11 Des 21:20 WIB"
+   "task": "Kotak perintah office siap, menunggu token kamu",
+   "updated": "11 Des 22:15 WIB"
   },
   {
    "id": "codi",
@@ -41,5 +41,5 @@
    "updated": "11 Des 20:52 WIB"
   }
  ],
- "updated": "2026-12-11 21:20 WIB"
+ "updated": "2026-12-11 22:15 WIB"
 }

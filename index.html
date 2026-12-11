@@ -23,6 +23,19 @@
   #panel .row{font-size:13px;margin:6px 0;color:#e9dfc6}
   #panel .row b{color:#fff}
   #panel button{margin-top:10px;background:#e8b64c;border:0;border-radius:8px;padding:7px 14px;font-weight:600;cursor:pointer;color:#231a05}
+  #panel{width:320px;max-height:calc(100vh - 32px);overflow-y:auto}
+  #panel textarea,#panel input[type=password]{width:100%;box-sizing:border-box;margin-top:8px;background:rgba(255,255,255,.08);border:1px solid rgba(232,182,76,.4);border-radius:8px;color:#f3ead8;padding:8px 10px;font-family:inherit;font-size:13px}
+  #panel textarea{resize:vertical;min-height:56px}
+  #panel .ghost{background:transparent;border:1px solid rgba(232,182,76,.5);color:#e8b64c}
+  #panel .cmd-status{font-size:12px;margin-top:8px;color:#cbbf9f}
+  #panel .cmd-status.ok{color:#4ade80} #panel .cmd-status.err{color:#f87171}
+  #panel .history{margin-top:12px;border-top:1px solid rgba(232,182,76,.25);padding-top:10px}
+  #panel .history h3{margin:0 0 8px;font-size:13px;color:#e8b64c}
+  #panel .msg{font-size:12.5px;margin:8px 0;line-height:1.5;color:#e9dfc6}
+  #panel .msg .who{font-weight:700;color:#f6e7c8}
+  #panel .msg .reply{margin-top:3px;padding:7px 9px;background:rgba(255,255,255,.07);border-radius:8px;white-space:pre-wrap}
+  #panel .tokenbox{margin-top:12px;border-top:1px solid rgba(232,182,76,.25);padding-top:10px;font-size:12px;line-height:1.6;color:#cbbf9f}
+  #panel .tokenbox a{color:#e8b64c}
   #hint{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:10;font-size:12px;color:#a99a76;pointer-events:none}
   @media(max-width:640px){#legend{display:none}#hud h1{font-size:20px}}
 </style>
@@ -41,7 +54,7 @@
   <div><span class="dot" style="background:#f87171"></span>Blocked, butuh bantuan</div>
 </div>
 <div id="panel"></div>
-<div id="hint">Seret untuk memutar | scroll untuk zoom | klik avatar untuk detail</div>
+<div id="hint">Seret untuk memutar | scroll untuk zoom | klik avatar untuk detail dan memberi perintah</div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -344,16 +357,117 @@ renderer.domElement.addEventListener('pointerup',e=>{
   const panel=document.getElementById('panel');
   if(!hits.length){ panel.style.display='none'; return; }
   const a=byId[hits[0].object.userData.agentId]; if(!a) return;
+  openPanel(a);
+});
+
+// ---------- Kotak perintah ----------
+// Perintah ditulis ke repo privat codelab-office-inbox lewat GitHub Contents API.
+// Token PAT milik user disimpan hanya di localStorage browser ini.
+const INBOX='hasan000amin/codelab-office-inbox';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const getToken=()=>localStorage.getItem('office_gh_token')||'';
+function ghHeaders(){return {'Authorization':'Bearer '+getToken(),'Accept':'application/vnd.github+json'};}
+function b64encode(str){const bytes=new TextEncoder().encode(str);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin);}
+function b64decode(b64){const bin=atob(b64.replace(/\n/g,''));const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return new TextDecoder().decode(bytes);}
+
+function openPanel(a){
+  const panel=document.getElementById('panel');
   const st={working:'Working',meeting:'Meeting',idle:'Idle',blocked:'Blocked',done:'Done'}[a.status];
+  const hasToken=!!getToken();
   panel.innerHTML=`<h2>${a.cfg.name}</h2><div class="role">${a.cfg.role}</div>
     <div class="row">Status: <b style="color:${STATUS_COLOR[a.status]}">${st}</b></div>
-    <div class="row">Proyek: <b>${a.project||'-'}</b></div>
-    <div class="row">Tugas: ${a.task||'-'}</div>
-    ${a.note?`<div class="row">Catatan: ${a.note}</div>`:''}
-    ${a.updated?`<div class="row">Update: ${a.updated}</div>`:''}
-    <button onclick="document.getElementById('panel').style.display='none'">Tutup</button>`;
+    <div class="row">Proyek: <b>${esc(a.project)||'-'}</b></div>
+    <div class="row">Tugas: ${esc(a.task)||'-'}</div>
+    ${a.note?`<div class="row">Catatan: ${esc(a.note)}</div>`:''}
+    ${a.updated?`<div class="row">Update: ${esc(a.updated)}</div>`:''}
+    <textarea id="cmd-text" placeholder="Tulis perintah untuk ${a.cfg.name}..."></textarea>
+    <button id="cmd-send">Kirim Perintah</button>
+    <button class="ghost" onclick="document.getElementById('panel').style.display='none'">Tutup</button>
+    <div class="cmd-status" id="cmd-status"></div>
+    <div class="history" id="cmd-history"><h3>Percakapan terakhir</h3><div class="msg">Memuat...</div></div>
+    <div class="tokenbox" id="tokenbox"></div>`;
   panel.style.display='block';
-});
+  renderTokenBox(a);
+  document.getElementById('cmd-send').onclick=()=>sendCommand(a);
+  loadHistory(a);
+}
+function renderTokenBox(a){
+  const box=document.getElementById('tokenbox'); if(!box) return;
+  if(getToken()){
+    box.innerHTML=`Token GitHub tersimpan di browser ini. <button class="ghost" id="token-del">Hapus Token</button>`;
+    document.getElementById('token-del').onclick=()=>{localStorage.removeItem('office_gh_token');openPanel(a);};
+  } else {
+    box.innerHTML=`Untuk mengirim perintah, tempel token GitHub (fine-grained PAT) sekali saja. Buat di
+      <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">github.com/settings/tokens</a>:
+      repository access hanya <b>codelab-office-inbox</b>, permission <b>Contents: Read and write</b>.
+      Token hanya disimpan di browser ini, tidak dikirim ke mana pun selain api.github.com.
+      <input type="password" id="token-input" placeholder="Tempel token di sini">
+      <button id="token-save">Simpan Token</button>`;
+    document.getElementById('token-save').onclick=()=>{
+      const v=document.getElementById('token-input').value.trim();
+      if(!v) return;
+      localStorage.setItem('office_gh_token',v);
+      openPanel(a);
+    };
+  }
+}
+async function sendCommand(a){
+  const statusEl=document.getElementById('cmd-status');
+  const text=document.getElementById('cmd-text').value.trim();
+  if(!text){statusEl.className='cmd-status err';statusEl.textContent='Perintahnya masih kosong.';return;}
+  if(!getToken()){statusEl.className='cmd-status err';statusEl.textContent='Token belum disimpan. Isi dulu di bagian bawah panel.';return;}
+  const now=new Date();
+  const pad=n=>String(n).padStart(2,'0');
+  const stamp=`${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+  const rand=Math.random().toString(36).slice(2,6);
+  const id=`${stamp}-${rand}`;
+  const payload={id,agent:a.cfg.id,text,created_at:now.toISOString(),status:'new',reply:'',replied_at:''};
+  statusEl.className='cmd-status';statusEl.textContent='Mengirim...';
+  try{
+    const r=await fetch(`https://api.github.com/repos/${INBOX}/contents/commands/${a.cfg.id}/${id}.json`,{
+      method:'PUT',headers:{...ghHeaders(),'Content-Type':'application/json'},
+      body:JSON.stringify({message:`Perintah untuk ${a.cfg.id}: ${text.slice(0,60)}`,content:b64encode(JSON.stringify(payload,null,2))})
+    });
+    if(r.ok){
+      statusEl.className='cmd-status ok';
+      statusEl.textContent=`Perintah terkirim ke ${a.cfg.name}. Balasan muncul di sini dan di gelembung chat, biasanya dalam beberapa menit.`;
+      document.getElementById('cmd-text').value='';
+      loadHistory(a);
+    } else {
+      const j=await r.json().catch(()=>({}));
+      statusEl.className='cmd-status err';
+      statusEl.textContent=`Gagal mengirim (${r.status}): ${j.message||'tidak diketahui'}. Periksa token dan izin Contents-nya.`;
+    }
+  }catch(err){
+    statusEl.className='cmd-status err';
+    statusEl.textContent='Gagal mengirim: jaringan bermasalah ('+err.message+').';
+  }
+}
+async function loadHistory(a){
+  const el=document.getElementById('cmd-history'); if(!el) return;
+  if(!getToken()){el.innerHTML='<h3>Percakapan terakhir</h3><div class="msg">Simpan token dulu untuk melihat riwayat.</div>';return;}
+  try{
+    const r=await fetch(`https://api.github.com/repos/${INBOX}/contents/commands/${a.cfg.id}`,{headers:ghHeaders()});
+    if(!r.ok){el.innerHTML=`<h3>Percakapan terakhir</h3><div class="msg">Tidak bisa membaca riwayat (${r.status}). Periksa token.</div>`;return;}
+    const files=(await r.json()).filter(f=>f.name.endsWith('.json')).sort((x,y)=>y.name.localeCompare(x.name)).slice(0,5);
+    if(!files.length){el.innerHTML='<h3>Percakapan terakhir</h3><div class="msg">Belum ada perintah untuk '+a.cfg.name+'.</div>';return;}
+    const items=[];
+    for(const f of files){
+      const fr=await fetch(f.url,{headers:ghHeaders()});
+      if(!fr.ok) continue;
+      const fj=await fr.json();
+      try{items.push(JSON.parse(b64decode(fj.content)));}catch(e){}
+    }
+    el.innerHTML='<h3>Percakapan terakhir</h3>'+items.map(m=>`
+      <div class="msg"><span class="who">Kamu:</span> ${esc(m.text)}
+      ${m.status==='done'
+        ? `<div class="reply"><span class="who">${a.cfg.name}:</span> ${esc(m.reply)}</div>`
+        : `<div class="reply">Menunggu dikerjakan ${a.cfg.name}...</div>`}
+      </div>`).join('');
+  }catch(err){
+    el.innerHTML='<h3>Percakapan terakhir</h3><div class="msg">Tidak bisa membaca riwayat: '+esc(err.message)+'</div>';
+  }
+}
 
 // jam WIB
 function tickClock(){
