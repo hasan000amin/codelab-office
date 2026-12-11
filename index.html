@@ -27,7 +27,7 @@
   @media(max-width:640px){#legend{display:none}#hud h1{font-size:20px}}
 </style>
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}
 </script>
 </head>
 <body>
@@ -53,7 +53,7 @@ scene.background = new THREE.Color(0x0b1226);
 scene.fog = new THREE.Fog(0x0b1226, 40, 90);
 
 const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, .1, 200);
-camera.position.set(17, 15, 21);
+camera.position.set(15.5, 13.5, 19.5);
 
 const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth, innerHeight);
@@ -203,9 +203,9 @@ for(let i=0;i<5;i++){
     room.add(sph(.45,0x26813a,x-.4,1.1,z-.15));
   });
   [[-2,6.5],[5,6.8]].forEach(([x,z])=>{
-    room.add(cyl(.05,.05,2.6,0x374151,x,6.4,z));
-    const shade=cyl(.32,.55,.7,0xf6d9a0,x,4.9,z); room.add(shade);
-    const bulb=new THREE.PointLight(0xffc978,26,16); bulb.position.set(x,4.6,z); room.add(bulb);
+    room.add(cyl(.05,.05,2.4,0x374151,x,6.9,z));
+    const shade=cyl(.32,.55,.7,0xf6d9a0,x,5.6,z); room.add(shade);
+    const bulb=new THREE.PointLight(0xffc978,26,16); bulb.position.set(x,5.3,z); room.add(bulb);
   });
 })();
 
