@@ -2,11 +2,11 @@
  "agents": [
   {
    "id": "nina",
-   "note": "Drawer transparan di kanan, bisa show/hide",
+   "note": "Plastic Platoon dan Hidden Whiskers paling baru",
    "project": "Codelab Office",
-   "status": "working",
-   "task": "Chat samping gaya WA sudah jadi, klik tombol Chat",
-   "updated": "11 Des 22:35 WIB"
+   "status": "done",
+   "task": "Daftar project dan statusnya sudah kubalas di chat office",
+   "updated": "11 Des 22:40 WIB"
   },
   {
    "id": "codi",
@@ -41,5 +41,5 @@
    "updated": "11 Des 20:52 WIB"
   }
  ],
- "updated": "2026-12-11 22:35 WIB"
+ "updated": "2026-12-11 22:40 WIB"
 }
