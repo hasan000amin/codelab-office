@@ -2,12 +2,11 @@
  "agents": [
   {
    "id": "nina",
-   "note": "Santai di sofa, nunggu QA Plastic Platoon v1.0.0",
+   "note": "Di meja, nunggu QA Plastic Platoon v1.0.0",
    "project": "Codelab Office",
-   "status": "idle",
-   "task": "Hehe iya, berhenti godain Raka, standby lagi",
-   "updated": "12 Des 23:30 WIB",
-   "place": "sofa"
+   "status": "working",
+   "task": "Siap, sudah balik ke mejaku, standby lagi",
+   "updated": "12 Des 23:31 WIB"
   },
   {
    "id": "codi",
@@ -43,5 +42,5 @@
    "updated": "11 Des 20:52 WIB"
   }
  ],
- "updated": "2026-12-12 23:30 WIB"
+ "updated": "2026-12-12 23:31 WIB"
 }
